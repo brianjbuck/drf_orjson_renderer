@@ -1,9 +1,9 @@
 import unittest
 from io import BytesIO
 
-import orjson
 from rest_framework.exceptions import ParseError
 
+from drf_orjson_renderer.backend import orjson
 from drf_orjson_renderer.parsers import ORJSONParser
 
 

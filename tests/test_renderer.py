@@ -6,7 +6,6 @@ from collections import OrderedDict, defaultdict
 from decimal import Decimal
 
 import numpy
-import orjson
 import pytest
 from django.db.models import TextChoices
 from django.utils.functional import lazy
@@ -15,6 +14,7 @@ from rest_framework.exceptions import ErrorDetail
 from rest_framework.settings import api_settings
 from rest_framework.utils.serializer_helpers import ReturnDict, ReturnList
 
+from drf_orjson_renderer.backend import orjson
 from drf_orjson_renderer.encoders import DjangoNumpyJSONEncoder
 from drf_orjson_renderer.renderers import ORJSONRenderer
 

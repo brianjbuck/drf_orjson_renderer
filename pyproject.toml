@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "drf_orjson_renderer"
-version = "1.8.0"
+version = "2.0.0"
 description = "Django RestFramework JSON Renderer Backed by orjson"
 readme = "README.md"
 license = {text = "MIT"}
@@ -21,12 +21,13 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
 ]
 requires-python = ">=3.9"
 dependencies = [
     "django>=3.2",
     "djangorestframework>=3.9",
-    "orjson>=3.3.0",
 ]
 
 [project.urls]
@@ -35,6 +36,8 @@ Repository = "https://github.com/brianjbuck/drf_orjson_renderer"
 Issues = "https://github.com/brianjbuck/drf_orjson_renderer/issues"
 
 [project.optional-dependencies]
+meteorjson = ["meteorjson>=3.13,<4; python_version >= '3.10'"]
+orjson = ["orjson>=3.3.0"]
 dev = [
     "django-stubs==1.9.0",
     "djangorestframework-stubs==1.4.0",

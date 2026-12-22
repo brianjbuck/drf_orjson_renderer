@@ -1,9 +1,10 @@
 from typing import Any, Optional
 
-import orjson
 from django.conf import settings
 from rest_framework.exceptions import ParseError
 from rest_framework.parsers import BaseParser
+
+from drf_orjson_renderer.backend import orjson
 
 
 __all__ = ["ORJSONParser"]
