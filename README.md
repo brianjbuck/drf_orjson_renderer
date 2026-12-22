@@ -21,7 +21,25 @@ You get:
 
 ## Installation
 
-`pip install drf_orjson_renderer`
+Choose which JSON library to use by installing one of the extras:
+
+```bash
+# Recommended. Requires Python 3.10+
+pip install "drf_orjson_renderer[meteorjson]"
+
+# The original orjson
+pip install "drf_orjson_renderer[orjson]"
+```
+
+Installing `drf_orjson_renderer` without an extra does not install either
+library. If both are installed, `meteorjson` is used.
+
+**Security:** as of December 2026, orjson (up to and including 3.13.0) has
+[unpatched vulnerabilities](https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson)
+that can be triggered by untrusted JSON.
+[meteorjson](https://github.com/trailofbits/meteorjson) is a fork by Trail of
+Bits with the same API that fixes them. It is a temporary fork, with security
+fixes promised until May 31, 2027.
 
 You can then set the `ORJSONRenderer` class as your default renderer in your `settings.py`
 
@@ -35,6 +53,8 @@ REST_FRAMEWORK = {
 ```
 To modify how data is serialized, specify options in your `settings.py`
 ```Python
+from drf_orjson_renderer.backend import orjson
+
 REST_FRAMEWORK = {
     "ORJSON_RENDERER_OPTIONS": (
         orjson.OPT_NON_STR_KEYS,
@@ -53,6 +73,10 @@ REST_FRAMEWORK = {
     ),
 }
 ```
+
+Importing `orjson` from `drf_orjson_renderer.backend` gives you whichever library
+is in use. Do the same if you use `orjson.Fragment`: a `Fragment` from one
+library is not recognized by the other and is rendered as `null`.
 
 ## Passing Your Own `default` Function
 

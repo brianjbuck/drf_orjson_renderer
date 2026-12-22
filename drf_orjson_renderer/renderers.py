@@ -6,7 +6,6 @@ from decimal import Decimal
 from typing import Any, Optional
 
 import django
-import orjson
 
 
 # fmt: off
@@ -23,6 +22,8 @@ else:
 from django.utils.functional import Promise
 from rest_framework.renderers import BaseRenderer
 from rest_framework.settings import api_settings
+
+from drf_orjson_renderer.backend import orjson
 
 
 __all__ = ["ORJSONRenderer"]

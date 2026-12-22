@@ -31,8 +31,11 @@ setup(
     install_requires=[
         "django>=3.2",
         "djangorestframework",
-        "orjson>=3.3.0",
     ],
+    extras_require={
+        "meteorjson": ["meteorjson>=3.13,<4; python_version >= '3.10'"],
+        "orjson": ["orjson>=3.3.0"],
+    },
     python_requires=">=3.9",
     zip_safe=True,
     keywords=["drf_orjson_renderer", "rest_framework", "orjson"],
@@ -45,5 +48,7 @@ setup(
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
+        "Programming Language :: Python :: 3.14",
+        "Programming Language :: Python :: 3.15",
     ],
 )
